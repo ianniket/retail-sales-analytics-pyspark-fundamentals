@@ -1,33 +1,33 @@
 # 🛒 Retail Sales Analytics – PySpark ETL Pipeline
 
-## 📌 Projecyt Overview
+##  Projecyt Overview
 
 This project is a **complete PySpark ETL pipeline** built for a retail chain with **50 stores**, **500 products**, and **200,000 daily sales transactions**.
 
 The goal is to learn how real-world data engineering works by building a **Bronze → Silver → Gold** data pipeline using **Apache Spark** on **Databricks**. Each layer cleans, transforms, and enriches the data until it is ready for business analytics.
 
-> 💡 **ETL** stands for **Extract, Transform, Load** — the standard process for moving and preparing data in data engineering.
+>  **ETL** stands for **Extract, Transform, Load** — the standard process for moving and preparing data in data engineering.
 
 ---
 
-## 🏗️ What is Bronze → Silver → Gold?
+##  What is Bronze → Silver → Gold?
 
 This is a popular **Data Lakehouse** pattern used in industry. Think of it like refining raw ore into pure gold:
 
 ```
-📦 Raw CSV Files  →  🥉 Bronze  →  🥈 Silver  →  🥇 Gold
+ Raw CSV Files  →   Bronze  →   Silver  →  Gold
    (Messy data)      (Load it)    (Clean it)    (Analyze it)
 ```
 
 | Layer | What Happens Here | Tables Created |
 |---|---|---|
-| 🥉 **Bronze** | Load raw data as-is, no changes | `sales`, `products`, `stores` |
-| 🥈 **Silver** | Clean bad data, fix types, add new columns | `sales_silver` |
-| 🥇 **Gold** | Join tables, run SQL, apply window functions, save final output | `sales_gold` |
+|  **Bronze** | Load raw data as-is, no changes | `sales`, `products`, `stores` |
+|  **Silver** | Clean bad data, fix types, add new columns | `sales_silver` |
+|  **Gold** | Join tables, run SQL, apply window functions, save final output | `sales_gold` |
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 new capstones/
@@ -49,7 +49,7 @@ new capstones/
 
 ---
 
-## 🚀 How to Run (Step by Step)
+##  How to Run (Step by Step)
 
 > Run the notebooks in this exact order. Each notebook depends on the previous one.
 
@@ -62,11 +62,11 @@ new capstones/
 
 ---
 
-## 📔 Step-by-Step Notebook Guide
+##  Step-by-Step Notebook Guide
 
 ---
 
-### 🥉 STEP 1 — Bronze Layer (`newcap_bronze.ipynb`)
+###  STEP 1 — Bronze Layer (`newcap_bronze.ipynb`)
 **Goal: Load raw data and understand what we're working with**
 
 We read the CSV files into Spark DataFrames using:
@@ -87,7 +87,7 @@ spark.read.option("header", "true").option("inferSchema", "true").csv("path/to/f
 
 ---
 
-### 🥈 STEP 2 — Silver Layer (`newcap_silver.ipynb`)
+###  STEP 2 — Silver Layer (`newcap_silver.ipynb`)
 **Goal: Clean the bad data and prepare it for analysis**
 
 | What We Did | How We Did It |
@@ -104,7 +104,7 @@ spark.read.option("header", "true").option("inferSchema", "true").csv("path/to/f
 
 ---
 
-### 🥇 STEP 3 — SQL Queries (`newcap_gold.ipynb`)
+###  STEP 3 — SQL Queries (`newcap_gold.ipynb`)
 **Goal: Run business analytics queries using Spark SQL**
 
 We registered the DataFrame as a **temporary SQL view**:
@@ -123,7 +123,7 @@ Then ran SQL queries just like regular SQL:
 
 ---
 
-### 🥇 STEP 4 — Multi-Table Joins (`newcap_gold.ipynb`)
+###  STEP 4 — Multi-Table Joins (`newcap_gold.ipynb`)
 **Goal: Enrich sales data by joining with product and store details**
 
 ```python
@@ -135,16 +135,16 @@ sales_enriched_df = silver_sales_df \
 ```
 
 **Validation:**
-- Unmatched `product_id` values: **0** ✅
-- Unmatched `store_id` values: **0** ✅
+- Unmatched `product_id` values: **0** 
+- Unmatched `store_id` values: **0** 
 - Rows before join: 142,561 | Rows after join: **142,561** (no data lost)
 
 ---
 
-### 🥇 STEP 5 — Window Functions (`newcap_gold.ipynb`)
+###  STEP 5 — Window Functions (`newcap_gold.ipynb`)
 **Goal: Calculate running totals and rankings using Window Functions**
 
-> 💡 **Window Functions** let you calculate things like running totals and rankings **without collapsing rows** (unlike GROUP BY).
+>  **Window Functions** let you calculate things like running totals and rankings **without collapsing rows** (unlike GROUP BY).
 
 | Window Function | What It Does |
 |---|---|
@@ -155,7 +155,7 @@ sales_enriched_df = silver_sales_df \
 
 ---
 
-### 🥇 STEP 6 — Save Gold Layer (`newcap_gold.ipynb`)
+###  STEP 6 — Save Gold Layer (`newcap_gold.ipynb`)
 **Goal: Save final data in Delta Lake format and test write modes**
 
 ```python
@@ -167,11 +167,11 @@ df.write.format("delta").mode("append").saveAsTable("sales_gold")
 # Result: row count doubles (same data added twice)
 ```
 
-> 💡 **Delta Lake** = Parquet files + ACID transaction logs. It supports time travel, schema enforcement, and both batch/streaming.
+>  **Delta Lake** = Parquet files + ACID transaction logs. It supports time travel, schema enforcement, and both batch/streaming.
 
 ---
 
-### 🔍 STEP 7 — Spark UI Analysis (`newcap_step7_sparkui.ipynb`)
+###  STEP 7 — Spark UI Analysis (`newcap_step7_sparkui.ipynb`)
 **Goal: Understand how Spark executes jobs internally**
 
 We triggered a join and analyzed it in the Spark UI Query Profile:
@@ -192,7 +192,7 @@ We triggered a join and analyzed it in the Spark UI Query Profile:
 
 ---
 
-### ⚡ STEP 8 — Broadcast Join Optimization (`newcap_optimization.ipynb`)
+###  STEP 8 — Broadcast Join Optimization (`newcap_optimization.ipynb`)
 **Goal: Understand data skew and how broadcast joins fix it**
 
 **Data Skew Found:**
@@ -243,7 +243,7 @@ We used `.explain(True)` to read the full execution plan and confirm which strat
 
 ---
 
-## 🧠 Key Concepts Learned
+##  Key Concepts Learned
 
 | Concept | Simple Explanation |
 |---|---|
@@ -258,15 +258,3 @@ We used `.explain(True)` to read the full execution plan and confirm which strat
 
 ---
 
-## ✅ Deliverables Checklist
-
-- [x] All 8 steps implemented across 5 Databricks notebooks
-- [x] **Bronze Layer** – Raw CSV data loaded with schema and quality checks
-- [x] **Silver Layer** – Data cleaned, typed, validated, saved as Delta
-- [x] **Gold Layer** – Joined, aggregated, with window functions and Delta output
-- [x] **Spark SQL** – 4 analytical queries with real business results
-- [x] **Window Functions** – `rank()`, `row_number()`, `sum()` over windows
-- [x] **Broadcast Join** – Compared with shuffle join using `.explain(True)`
-- [x] **Spark UI Analysis** – Documented with screenshot
-- [x] **Append vs Overwrite** – Both modes tested and explained
-- [x] **README** – Full documentation of Bronze-Silver-Gold architecture
