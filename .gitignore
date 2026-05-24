@@ -1,0 +1,50 @@
+# ── Environment & Secrets ─────────────────────────────────────
+.env
+.env.*
+*.env
+!.env.example
+
+# ── Python ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# ── Virtual Environments ──────────────────────────────────────
+venv/
+env/
+ENV/
+.venv/
+
+# ── Jupyter Notebook ──────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ── IDE ───────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS ────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Cloud Sync Folders (OneDrive etc.) ───────────────────────
+OneDrive_*/
+
+# ── Large / raw data files ────────────────────────────────────
+*.csv
+*.parquet
+*.json
+*.zip
+*.tar.gz
+
+# ── Databricks / Spark ────────────────────────────────────────
+derby.log
+metastore_db/
+spark-warehouse/
+checkpoints/
